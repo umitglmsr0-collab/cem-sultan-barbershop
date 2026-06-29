@@ -1,0 +1,168 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+/* ── Atelier Design Tokens ── */
+@theme inline {
+  --color-gold: #c2b093;
+  --color-gold-deep: #a8956d;
+  --color-cream: #f4f1ea;
+  --color-ivory: #f5f3ed;
+  --color-champagne: #f0ead8;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+}
+
+:root {
+  --background: #f4f1ea;
+  --foreground: #292524;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f4f1ea;
+  color: #292524;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar ── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Safe area ── */
+.safe-area-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* ── Focus ── */
+input:focus, textarea:focus { outline: none; }
+
+/* ── Gold shimmer ── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #c2b093 0%, #a8956d 50%, #c2b093 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Ambient glow pulse ── */
+@keyframes ambientGlow {
+  0%, 100% { opacity: 0.18; }
+  50%       { opacity: 0.32; }
+}
+.animate-ambient { animation: ambientGlow 7s ease-in-out infinite; }
+
+/* ── Serif helper ── */
+.font-serif { font-family: "Cormorant Garamond", ui-serif, Georgia, serif; }
+
+/* ══════════════════════════════════════════
+   WELCOME SCREEN ANIMATIONS
+══════════════════════════════════════════ */
+
+/* Logo entrance */
+@keyframes logoReveal {
+  0%   { opacity: 0; transform: scale(0.88) translateY(12px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-logo-reveal {
+  animation: logoReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Text stagger */
+@keyframes textReveal {
+  0%   { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-text-reveal {
+  animation: textReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Button pulse glow */
+@keyframes btnGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(194, 176, 147, 0); }
+  50%       { box-shadow: 0 0 32px 6px rgba(194, 176, 147, 0.35); }
+}
+.animate-btn-glow { animation: btnGlow 2.5s ease-in-out infinite; }
+
+/* Welcome exit */
+@keyframes welcomeExit {
+  0%   { opacity: 1; transform: scale(1); filter: blur(0px); }
+  100% { opacity: 0; transform: scale(1.04); filter: blur(8px); }
+}
+.animate-welcome-exit {
+  animation: welcomeExit 0.65s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
+/* Main content entrance */
+@keyframes mainEnter {
+  0%   { opacity: 0; transform: translateY(24px); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0px); }
+}
+.animate-main-enter {
+  animation: mainEnter 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+  opacity: 0;
+}
+
+/* ══════════════════════════════════════════
+   STEP TRANSITION ANIMATIONS
+══════════════════════════════════════════ */
+
+/* Step exit — blur + fade left */
+@keyframes stepExit {
+  0%   { opacity: 1; transform: translateX(0) scale(1);      filter: blur(0px); }
+  100% { opacity: 0; transform: translateX(-20px) scale(0.98); filter: blur(6px); }
+}
+.animate-step-exit {
+  animation: stepExit 0.28s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
+/* Step entrance — slide from right */
+@keyframes stepEnter {
+  0%   { opacity: 0; transform: translateX(28px) scale(0.98); filter: blur(4px); }
+  100% { opacity: 1; transform: translateX(0) scale(1);       filter: blur(0px); }
+}
+.animate-step-enter {
+  animation: stepEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ══════════════════════════════════════════
+   SUMMARY CARD SEAL ANIMATION
+══════════════════════════════════════════ */
+@keyframes sealIn {
+  0%   { opacity: 0; transform: scaleX(0.6) translateY(-4px); filter: blur(2px); }
+  100% { opacity: 1; transform: scaleX(1) translateY(0);       filter: blur(0px); }
+}
+.animate-seal-in {
+  animation: sealIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform-origin: left center;
+}
+
+/* ══════════════════════════════════════════
+   CARD GLOW BORDER EFFECT
+══════════════════════════════════════════ */
+@keyframes borderGlow {
+  0%   { box-shadow: 0 0 0   0   rgba(180,120,20,0);    }
+  50%  { box-shadow: 0 0 20px 4px rgba(180,120,20,0.22); }
+  100% { box-shadow: 0 0 12px 2px rgba(180,120,20,0.14); }
+}
+.animate-border-glow { animation: borderGlow 0.5s ease forwards; }
+
+/* Stat counter */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-count-up { animation: countUp 0.5s ease forwards; }
